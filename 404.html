@@ -12,7 +12,10 @@
 <body>
 <div id="boot"><b>RG-DESIGNS</b><div class="sp"></div><p></p></div>
 <!-- brief.rg-designs.net = this file as index.html AND 404.html (GitHub Pages serves 404.html for /<name>-<suffix>); the page itself comes from the CRM server -->
-<script>window.RGB={"api":"https://pdc.tail951c24.ts.net/s/b","lang":"ar"};</script>
-<script src="https://pdc.tail951c24.ts.net/s/b/_app.js" onerror="(function(){var b=document.getElementById('boot');var s=b.querySelector('.sp');if(s)s.remove();b.querySelector('p').textContent='مفيش اتصال بالسيرفر دلوقتي — جرّبوا تاني بعد شوية · Cannot reach the server right now, please try again shortly';})()"></script>
+<script>window.RGB={"api":"https://pdc.tail951c24.ts.net/s/b","lang":"ar"};
+/* the second address is tried only where the first one cannot be reached */
+function rgNo(){var b=document.getElementById("boot"),s=b&&b.querySelector(".sp");if(!b)return;if(s)s.parentNode.removeChild(s);b.querySelector("p").textContent="مفيش اتصال بالسيرفر دلوقتي — جرّبوا تاني بعد شوية · Cannot reach the server right now, please try again shortly";}
+function rgTwo(){var s=document.createElement("script");window.RGB.api="https://view.nefersia.com/s/b";s.src=window.RGB.api+"/_app.js";s.onerror=rgNo;document.body.appendChild(s);}</script>
+<script src="https://pdc.tail951c24.ts.net/s/b/_app.js" onerror="rgTwo()"></script>
 </body>
 </html>

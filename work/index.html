@@ -23,7 +23,10 @@
 <body>
 <div id="boot"><b>RG-DESIGNS</b><div class="sp"></div><p></p></div>
 <!-- brief.rg-designs.net/work/ = RG-Designs work samples. This file is only the shell: the page itself and its pictures come from the CRM server. -->
-<script>window.RGW={"api":"https://pdc.tail951c24.ts.net/s/w/api","media":"https://pdc.tail951c24.ts.net/s/w/f"};</script>
-<script src="https://pdc.tail951c24.ts.net/s/w/_app.js" onerror="(function(){var b=document.getElementById('boot');if(!b)return;var s=b.querySelector('.sp');if(s)s.remove();b.querySelector('p').textContent='مفيش اتصال بالسيرفر دلوقتي — جرّبوا تاني بعد شوية · Cannot reach the server right now, please try again shortly';})()"></script>
+<script>window.RGW={"api":"https://pdc.tail951c24.ts.net/s/w/api","media":"https://pdc.tail951c24.ts.net/s/w/f"};
+/* the second address is tried only where the first one cannot be reached */
+function rgNo(){var b=document.getElementById("boot"),s=b&&b.querySelector(".sp");if(!b)return;if(s)s.parentNode.removeChild(s);b.querySelector("p").textContent="مفيش اتصال بالسيرفر دلوقتي — جرّبوا تاني بعد شوية · Cannot reach the server right now, please try again shortly";}
+function rgTwo(){var s=document.createElement("script"),w="https://view.nefersia.com/s/w";window.RGW.api=w+"/api";window.RGW.media=w+"/f";s.src=w+"/_app.js";s.onerror=rgNo;document.body.appendChild(s);}</script>
+<script src="https://pdc.tail951c24.ts.net/s/w/_app.js" onerror="rgTwo()"></script>
 </body>
 </html>
