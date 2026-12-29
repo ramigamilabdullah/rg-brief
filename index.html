@@ -12,10 +12,17 @@
 <body>
 <div id="boot"><b>RG-DESIGNS</b><div class="sp"></div><p></p></div>
 <!-- brief.rg-designs.net = this file as index.html AND 404.html (GitHub Pages serves 404.html for /<name>-<suffix>); the page itself comes from the CRM server -->
-<script>window.RGB={"api":"https://pdc.tail951c24.ts.net/s/b","lang":"ar"};
-/* the second address is tried only where the first one cannot be reached */
+<script>
+/* 29/12/2026: the clients' address first, the older one only where the first does not answer.
+   big = where a very large file goes: the first address takes 100 MB in one request at most */
+var rgA="https://view.nefersia.com/s/b",rgB="https://pdc.tail951c24.ts.net/s/b";
+window.RGB={"api":rgA,"big":rgB,"lang":"ar"};
 function rgNo(){var b=document.getElementById("boot"),s=b&&b.querySelector(".sp");if(!b)return;if(s)s.parentNode.removeChild(s);b.querySelector("p").textContent="مفيش اتصال بالسيرفر دلوقتي — جرّبوا تاني بعد شوية · Cannot reach the server right now, please try again shortly";}
-function rgTwo(){var s=document.createElement("script");window.RGB.api="https://view.nefersia.com/s/b";s.src=window.RGB.api+"/_app.js";s.onerror=rgNo;document.body.appendChild(s);}</script>
-<script src="https://pdc.tail951c24.ts.net/s/b/_app.js" onerror="rgTwo()"></script>
+function rgTag(u,no){var s=document.createElement("script");window.RGB.api=u;s.src=u+"/_app.js";s.onerror=no;document.body.appendChild(s);}
+function rgOld(){rgTag(rgB,function(){rgTag(rgA,rgNo);});}
+(function(){if(!window.fetch||!window.AbortController){rgTag(rgA,function(){rgTag(rgB,rgNo);});return;}
+  var c=new AbortController(),t=setTimeout(function(){c.abort();},12000);
+  fetch(rgA+"/_app.js",{signal:c.signal}).then(function(r){if(!r.ok)throw new Error("no");return r.text();}).then(function(x){clearTimeout(t);var s=document.createElement("script");s.textContent=x;document.body.appendChild(s);},function(){clearTimeout(t);rgOld();});})();
+</script>
 </body>
 </html>
